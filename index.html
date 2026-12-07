@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAGUN — аудиорассказы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Marck+Script&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, тихое: литература на несколько минут, много воздуха
+   IDEA стопка их же обложек: белый лист, автор серым, название рукописью в цвете рубрики, знак SLAGUN в углу
+   PICTURE большая обложка сегодняшнего выпуска с плеером, ниже — стена обложек-архива
+   COLOUR только светлые тона (просьба автора): белый лист, графит, цвет рубрики на названиях
+   TYPE Michroma — знак, Marck Script — названия, Open Sans — текст
+   LAYOUT шапка; обложка дня слева + описание и рубрики справа; каталог; полки; формы; подвал; плеер снизу */
+:root{color-scheme:light;--bg:#ffffff;--ink:#2b2b2d;--mut:#6f6f75;--line:#e7e7ea;--soft:#f6f5f3;--paper:#ffffff;--paperink:#3d3d3f;--gold:#c9a24a;--red:#a8322b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,46px);font-weight:300}
+h2{font-size:clamp(24px,2.8vw,32px);font-weight:300;margin-bottom:8px}
+h3{font-size:18px}
+p{margin:0 0 12px;max-width:62ch}
+a{color:inherit}
+button,input,textarea,select{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+.alt{background:var(--soft)}
+.sub{color:var(--mut)}
+.logo{font-family:Michroma,sans-serif;letter-spacing:.12em;line-height:1;display:inline-grid;text-decoration:none;color:var(--ink)}
+.logo small{font:400 11px "Open Sans",sans-serif;letter-spacing:.06em;justify-self:end;color:var(--mut);margin-top:3px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.bar .logo{font-size:20px}
+nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;padding:8px 0;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.cov:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* обложка в стиле группы */
+.cov{position:relative;aspect-ratio:1;background:var(--paper);color:var(--paperink);border:1px solid #e4e4e6;display:grid;align-content:center;justify-items:center;text-align:center;padding:12% 8% 20%;cursor:pointer;container-type:inline-size;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.cov .au{font-size:clamp(12px,8cqi,40px);font-weight:400;line-height:1.15}
+.cov .ti{font-family:"Marck Script",cursive;font-size:clamp(14px,9cqi,48px);line-height:1.15;margin-top:.35em}
+.cov .mk{position:absolute;right:7%;bottom:7%;display:grid;font-family:Michroma,sans-serif;letter-spacing:.12em;font-size:clamp(8px,5.4cqi,26px);color:#4a4a4c}
+.cov .mk small{font:400 clamp(7px,3.6cqi,17px) "Open Sans",sans-serif;justify-self:end;letter-spacing:.04em;color:#6b6b6e;margin-top:.15em}
+.cov.paper{background:radial-gradient(circle at 30% 30%,#f6ecd9,#e2cfae);}
+.cov.paper .ti{color:#2a2118!important}
+.cov.dark{background:#1f1f22;color:#eee}.cov.dark .mk{color:#ddd}.cov.dark .mk small{color:#aaa}
+.cov .pl{position:absolute;left:7%;bottom:7%;width:clamp(26px,13cqi,64px);aspect-ratio:1;border-radius:50%;background:#2b2b2d;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.cov:hover .pl,.cov.on .pl{opacity:1}
+.cov .pl svg{width:40%;fill:#fff}
+/* первый экран */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .cov{border-radius:4px}
+.heroinfo{display:none}
+.hsearch{max-width:none;margin:22px 0 6px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.role{border-top:2px solid var(--ink);padding-top:14px}
+.role p{font-size:15px;color:var(--mut)}
+@media(max-width:700px){.roles{grid-template-columns:minmax(0,1fr)}}
+.today{font-size:14px;color:var(--mut);margin-bottom:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 26px}
+.facts b{display:block;font-size:26px;font-weight:300;white-space:nowrap}
+.facts span{font-size:13px;color:var(--mut)}
+.rub{display:flex;flex-wrap:wrap;gap:8px}
+.rub button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.rub button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.rub button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+/* каталог */
+.cat-top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.search{position:relative;flex:1 1 260px;max-width:420px}
+.search input[type=text]{width:100%;min-height:46px;border:1px solid var(--line);border-radius:999px;padding:0 18px 0 42px;background:var(--bg);color:var(--ink);font-size:16px}
+.search svg{position:absolute;left:15px;top:14px;width:18px;stroke:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px 18px}
+.ep .meta{margin-top:8px;font-size:14px;line-height:1.35}
+.ep .meta span{display:block;color:var(--mut);font-size:13px}
+.empty{padding:40px 0;color:var(--mut)}
+.more{margin-top:28px;text-align:center}
+/* полки */
+.shelf{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.row>*{scroll-snap-align:start}
+.war{background:#f7efed;border-block:1px solid #ecdcd8}
+.war h2{color:#8e2a24}
+.war .btn{background:#8e2a24;border-color:#8e2a24;color:#fff}
+/* формы */
+.forms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.card{border:1px solid var(--line);border-radius:8px;padding:clamp(20px,3vw,32px);background:var(--bg)}
+.card ul{margin:8px 0 18px;padding-left:1.2em;color:var(--mut)}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input[type=text],input[type=email],textarea,select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg);color:var(--ink);font-size:16px}
+textarea{min-height:120px;resize:vertical}
+input[type=file]{font-size:14px;max-width:100%}
+.count{font-size:13px;color:var(--mut);text-align:right;margin-top:4px}
+.count.over{color:var(--red)}
+.ok{display:none;margin-top:14px;padding:12px 14px;border-radius:6px;background:var(--soft);font-size:14px}
+.ok.show{display:block}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.quote{font-family:"Marck Script",cursive;font-size:clamp(26px,3vw,36px);line-height:1.25;color:var(--gold)}
+footer{border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut)}
+/* плеер */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.pin{display:grid;grid-template-columns:52px 44px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:76px}
+.pin .cov{border-radius:3px;padding:8%}
+.pin .cov .au,.pin .cov .ti{display:none}
+.pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);display:grid;place-items:center;cursor:pointer}
+.pp svg{width:16px;fill:var(--bg)}
+.pt{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt span{font-weight:400;color:var(--mut)}
+.prog{height:4px;background:var(--line);border-radius:2px;margin-top:8px;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--gold);border-radius:2px}
+.pnote{font-size:12px;color:var(--mut);white-space:nowrap}
+.proto{font-size:13px;color:var(--mut);text-align:center;padding:8px 16px;background:var(--soft)}
+@media(max-width:960px){.bar .btn{display:none}}
+@media(max-width:860px){.shelf,.forms,.about{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+html{scroll-padding-top:100px}
+body{padding-bottom:72px}
+.proto{font-size:12px;padding:6px 12px}
+.bar{gap:0;min-height:0;padding-block:10px 0}
+.bar .logo{font-size:17px}
+.bar .btn{display:none}
+nav{width:100%;margin:6px 0 0;flex-wrap:nowrap;overflow-x:auto;gap:20px;font-size:15px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:10px 0 12px}
+.band{padding-block:28px}
+.hero{gap:18px}
+.hero>div:last-child{display:contents}
+.today{display:none}
+.hero h1{order:2;font-size:28px}
+.hero .sub{order:3;margin:0}
+.hsearch{order:4;margin:4px 0 0}
+#heroCov{order:5;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+#heroCov .cov{padding:10% 6% 18%}
+.heroinfo{display:grid;gap:10px;justify-items:start}
+.heroinfo b{font-weight:600;line-height:1.3}
+.heroinfo span{font-size:14px;color:var(--mut)}
+.facts{order:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.facts b{font-size:19px;white-space:normal}
+.facts span{font-size:12px;line-height:1.3;display:block}
+.hbtns{order:7}
+.hbtns #heroPlay{display:none}
+.hbtns .btn{width:100%}
+.cat-top{margin-bottom:14px}
+.cat-top .search{flex-basis:100%;max-width:none}
+.rub{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}
+.rub::-webkit-scrollbar{display:none}
+.rub button{flex:none}
+.allp{display:grid;gap:6px}
+.allp .btn{width:100%}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.row{grid-auto-columns:42%;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+.forms{gap:16px}
+.card{padding:18px}
+.foot{flex-direction:column;align-items:flex-start;gap:10px}
+.pin{grid-template-columns:44px minmax(0,1fr);gap:12px;min-height:64px}
+#pCov,.pnote{display:none}
+.pt{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cov .pl{transition:none}}
+</style>
+</head>
+<body>
+<div class="proto">Прототип 1.2 — по ответам автора проекта. Звук и отправка форм не подключены.</div>
+<header><div class="wrap bar">
+<a class="logo" href="#top" aria-label="SLAGUN, на главную">SLAGUN<small>аудиорассказы</small></a>
+<nav aria-label="Разделы">
+<a href="#catalog">Выпуски</a><a href="#siberia">Сказки</a><a href="#war">Победители</a><a href="#join">Стать голосом</a><a href="#about">О проекте</a>
+</nav>
+<a class="btn ghost" href="https://vk.ru/slagun_audio">Мы ВКонтакте</a>
+</div></header>
+
+<main id="top">
+<section class="band"><div class="wrap hero">
+<div id="heroCov"></div>
+<div>
+<div class="today">Выпуск дня · хокку</div>
+<h1>Рассказы, сказки, басни и письма, которые можно послушать за несколько минут</h1>
+<p class="sub" style="margin-top:14px">Литература разных стран и эпох — для тех, кто хочет открыть новый жанр, и для тех, кому трудно читать самому. Новая озвучка каждый день.</p>
+<label class="search hsearch" for="hq"><span style="position:absolute;left:-9999px">Найти произведение</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="text" placeholder="Найти по автору или названию" autocomplete="off"></label>
+<div class="facts">
+<div><b>2 700+</b><span>озвучек в архиве</span></div>
+<div><b>до 10 мин</b><span>длится выпуск</span></div>
+<div><b>ежедневно</b><span>новая озвучка</span></div>
+</div>
+<div class="hbtns" style="display:flex;gap:12px;flex-wrap:wrap">
+<button class="btn" id="heroPlay" type="button">Слушать выпуск дня</button>
+<a class="btn ghost" href="#catalog">Весь архив</a>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="catalog"><div class="wrap">
+<div class="cat-top">
+<div><h2>Выпуски</h2><p class="sub" id="catCount" style="margin:0"></p></div>
+<label class="search" for="q" style="margin:0"><span style="position:absolute;left:-9999px">Поиск по автору или названию</span>
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="text" placeholder="Автор или название: Чехов, басня, Тара…" autocomplete="off"></label>
+</div>
+<div class="rub" id="rub" role="group" aria-label="Рубрики"></div>
+<div class="allp" style="margin-top:14px"><button class="btn ghost" type="button" id="allPlay">Слушать подряд</button> <span class="sub" style="font-size:14px">все выпуски выбранной рубрики, один за другим</span></div>
+<div class="grid" id="grid" style="margin-top:26px"></div>
+<div class="more"><button class="btn ghost" type="button" id="moreBtn">Показать ещё</button></div>
+</div></section>
+
+<section class="band" id="siberia"><div class="wrap shelf">
+<div>
+<h2>Сказки народов России и мира</h2>
+<p class="sub">Татские, кетские, удэгейские, казахские, грузинские, кабардинские — сказки, которые редко где услышишь, рядом с Куприным и Эдвардом Лиром.</p>
+<button class="btn ghost" type="button" data-filter="Сказки">Все сказки</button>
+</div>
+<div class="row" id="sibRow"></div>
+</div></section>
+
+<section class="band war" id="war"><div class="wrap shelf">
+<div>
+<h2>Победители 1941–1945</h2>
+<p class="sub">Рубрика #МыПомним: описания подвигов героев войны со всей страны. Письма солдат — в разделе «Письма».</p>
+<button class="btn" type="button" data-filter="Победители">Слушать рубрику</button>
+</div>
+<div class="row" id="warRow"></div>
+</div></section>
+
+<section class="band alt" id="join"><div class="wrap">
+<h2>Слушатель, голос или автор</h2>
+<p class="sub">Никто ничего не платит и не получает: проект живёт тем, что людям нравится читать и слушать.</p>
+<div class="roles" style="margin-top:22px">
+<div class="role"><h3>Слушатель</h3><p>Заходите каждый день: новая озвучка, поиск по автору и названию, рубрики подряд.</p></div>
+<div class="role"><h3>Голос</h3><p>Не нужно быть профессионалом. Интересно услышать себя со стороны, а чтение вслух — хорошая тренировка голоса.</p></div>
+<div class="role"><h3>Автор</h3><p>Пришлите свою миниатюру до 3 000 знаков — её могут озвучить в проекте.</p></div>
+</div>
+<div class="forms" style="margin-top:22px">
+<form class="card" id="f1" novalidate>
+<h3>Стать голосом SLAGUN</h3>
+<ul><li>Озвучьте любой рассказ, который вам нравится, — до 7 минут.</li><li>Опыт не нужен. Пришлите запись — мы послушаем и ответим.</li><li>Если захотите, ваше имя будет стоять под выпуском.</li></ul>
+<label for="v-name">Как вас подписать (можно без имени)</label><input id="v-name" type="text">
+<label for="v-mail">Почта для ответа</label><input id="v-mail" type="email" required>
+<label for="v-file">Запись, до 7 минут</label><input id="v-file" type="file" accept="audio/*">
+<div style="margin-top:18px"><button class="btn" type="submit">Отправить запись</button></div>
+<div class="ok" role="status"></div>
+</form>
+<form class="card" id="f2" novalidate>
+<h3>Предложить свой рассказ</h3>
+<ul><li>Миниатюра до 3 000 знаков.</li><li>Если подойдёт, её озвучат в проекте.</li></ul>
+<label for="s-name">Автор</label><input id="s-name" type="text" required>
+<label for="s-title">Название</label><input id="s-title" type="text">
+<label for="s-text">Текст</label><textarea id="s-text" required></textarea>
+<div class="count" id="cnt">0 / 3 000 знаков</div>
+<div style="margin-top:12px"><button class="btn" type="submit">Отправить рассказ</button></div>
+<div class="ok" role="status"></div>
+</form>
+</div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+<div>
+<h2>О проекте</h2>
+<p>SLAGUN — некоммерческий проект. Мы озвучиваем литературу разных стран и эпох: рассказы, сказки, басни, хокку, непрозу, письма, очерки и воспоминания. Каждый выпуск — до 10 минут; рассказы подлиннее делим на части, если так задумал автор.</p>
+<p>Что озвучивать, выбирает чтец: что нравится, то и читает. Поэтому рядом стоят Чехов, Басё, Крылов, кетская сказка и письма солдат.</p>
+<p>Цель простая: чтобы больше людей слушали хорошую литературу, открывали новые жанры и могли услышать то, что не могут прочитать сами.</p>
+</div>
+<div>
+<p class="quote">Ставьте лайки, рассказывайте о нас родным и знакомым, хвалите и ругайте выпуски.</p>
+<p class="sub">Из описания сообщества</p>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap foot">
+<a class="logo" href="#top" style="font-size:18px">SLAGUN<small>аудиорассказы</small></a>
+<div>Почта: omskind@yandex.ru · <a href="https://vk.ru/slagun_audio">vk.ru/slagun_audio</a></div>
+<div>Проект некоммерческий</div>
+</div></footer>
+
+<div class="player" aria-label="Плеер"><div class="wrap pin">
+<div id="pCov"></div>
+<button class="pp" id="pp" type="button" aria-label="Слушать"><svg viewBox="0 0 24 24" id="ppIcon"><path d="M7 4v16l13-8z"/></svg></button>
+<div><div class="pt" id="pt"></div><div class="prog" id="prog"><i id="bar"></i></div></div>
+<div class="pnote">Звук в прототипе не подключён</div>
+</div></div>
+
+<script>
+{
+const R={"Рассказы":["короткие рассказы","#d8b63e"],"Сказки":["сказки","#e48ad6"],"Басни":["басни","#5f97c4"],"Письма":["письма","#2a2118"],"Хокку":["хокку","#c9a24a"],"Непроза":["непроза","#8f6fc2"],"Победители":["победители","#b3362f"]};
+const RC={"Рассказы":932,"Сказки":299,"Басни":300,"Письма":270,"Хокку":168,"Непроза":132,"Победители":86};
+const SIB=["Сорокин","Мартынов","Вяткин","Драверт","Петров","Климычев","Петонов","Палашенков"];
+const E=[
+["Басё","Какая грусть!..","Хокку"],["Татская сказка","Кто сильнее","Сказки"],["Всеволод Иванов","Отец и мать","Рассказы"],["Иван Петров","Тара","Письма"],
+["Михаил Пришвин","Расставание и встреча","Рассказы"],["Юрий Коваль","Жеребёнок","Рассказы"],["Александр Сумароков","Яйцо","Басни"],["Фазиль Искандер","Ночной лов рыбы у берегов Камчатки","Непроза"],
+["Казахская сказка","Чудесная шуба Алдара-Косе","Сказки"],["Саломон Флор","Гронингенский турнир","Рассказы"],["Антон Чехов","Хороший конец","Рассказы"],["Иннокентий Анненский","Портрет. Часть V","Рассказы"],
+["Владимир Петонов","Облепиха","Непроза"],["Эдвард Мур","Гименей и смерть","Басни"],["Грузинская сказка","Рогатый царь","Сказки"],["Вадим Кожевников","Ссора","Рассказы"],
+["Владимир Гиляровский","Встречи с Горьким. Часть III","Письма"],["Джон Голсуорси","Давняя история","Рассказы"],["Иван Крылов","Богач и Поэт","Басни"],["Борис Климычев","Усть-Шиш","Непроза"],
+["Александр Куприн","Жизнь","Сказки"],["Алексей Н. Толстой","Фофка","Рассказы"],["Амброз Бирс","Волки и собаки","Басни"],["Елена Аросева","Отцу","Непроза"],
+["Эдвард Лир","Утка и Кенгуру","Сказки"],["Александр Солженицын","Город на Неве","Рассказы"],["Борис Полевой","Номер «Правды»","Рассказы"],["Карел Чапек","Последние мысли человека","Рассказы"],
+["Бабрий","Человек, животные и Зевс","Басни"],["Исикава Такубоку","Памяти адмирала Макарова","Непроза"],["Удэгейская сказка","Ворона и выдра","Сказки"],["Александр Грин","На досуге","Рассказы"],
+["Фёдор Абрамов","Безотцовщина","Рассказы"],["Кетская сказка","Богатырь Альба и Хосядам","Сказки"],["Гаджикурбан Гаджимагомедов","Орден Александра Невского","Победители"],["Виктор Драгунский","Фантомас","Рассказы"],
+["Иван Тургенев","Довольный человек","Рассказы"],["Александр Вампилов","Успех","Рассказы"],["Антон Сорокин","Мать","Рассказы"],["Василий Шукшин","Рыжий","Рассказы"],
+["Муса Джалиль","Я помню","Непроза"],["Кабардинская сказка","Лиса и фазан","Сказки"],["Андрей Палашенков","П. Л. Драверт","Письма"],["В. В. Рафальский","Победители 1941–1945","Победители"],
+["Николай Гарин-Михайловский","Два мгновения","Рассказы"],["Стефан Цвейг","Самая удивительная могила в мире","Рассказы"],["Козьма Прутков","Проект: о введении единомыслия в России","Рассказы"],["Фёдор Достоевский","Попрошайка","Рассказы"],
+["Евгений Пермяк","Берёзовая роща","Сказки"],["Бусон","Хокку","Хокку"],["Кобаяси Исса","Хокку","Хокку"],["Бабрий","Быки","Басни"]
+].map(([a,t,r],i)=>({id:i,a,t,r}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const play='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
+const cover=(e,extra='')=>`<div class="cov${e.r==='Письма'?' paper':''}${extra}" tabindex="0" role="button" data-id="${e.id}" aria-label="Слушать: ${esc(e.a)}. ${esc(e.t)}"><div class="au">${esc(e.a)}</div><div class="ti" style="color:${R[e.r][1]}">${esc(e.t)}</div><div class="mk">SLAGUN<small>${R[e.r][0]}</small></div><span class="pl">${play}</span></div>`;
+const card=e=>`<div class="ep">${cover(e)}<div class="meta">${esc(e.t)}<span>${esc(e.a)} · ${esc(R[e.r][0])}</span></div></div>`;
+let queue=[],rub='',shown=12,cur=E[0],playing=false,pos=0,timer=null;
+const rubEl=document.getElementById('rub');
+rubEl.innerHTML=[['','Все',null]].concat(Object.keys(R).map(k=>[k,k,R[k][1]])).map(([k,n,c])=>`<button type="button" data-r="${k}" aria-pressed="${k===rub}">${c?`<i style="background:${c}"></i>`:''}${n}${k?` <span class="sub" style="font-size:12px">${RC[k]}</span>`:''}</button>`).join('');
+const list=()=>{const q=document.getElementById('q').value.trim().toLowerCase();return E.filter(e=>(!rub||(rub==='siberia'?SIB.some(s=>(e.a+e.t).includes(s)):e.r===rub))&&(!q||(e.a+' '+e.t+' '+e.r).toLowerCase().includes(q)));};
+const render=()=>{const L=list();const g=document.getElementById('grid');g.innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<p class="empty">Ничего не нашлось. Попробуйте фамилию автора или другую рубрику.</p>';
+document.getElementById('catCount').textContent=(rub==='siberia'?'Сибирская полка · ':'')+`Показано ${Math.min(shown,L.length)} из ${L.length} примеров · в архиве больше 2 700 озвучек`;
+document.getElementById('moreBtn').style.display=L.length>shown?'':'none';
+for(const b of rubEl.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.r===rub);mark();};
+const setRub=r=>{rub=r;shown=12;render();};
+rubEl.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setRub(b.dataset.r);});
+document.getElementById('q').addEventListener('input',()=>{shown=12;render();});
+document.getElementById('moreBtn').addEventListener('click',()=>{shown+=12;render();});
+for(const b of document.querySelectorAll('[data-filter]'))b.addEventListener('click',()=>{setRub(b.dataset.filter);document.getElementById('catalog').scrollIntoView();});
+document.getElementById('heroCov').innerHTML=cover(E[0])+`<div class="heroinfo"><div><b>${esc(E[0].a)}. ${esc(E[0].t)}</b><br><span>Выпуск дня · ${esc(R[E[0].r][0])}</span></div><button class="btn" type="button" id="heroPlay2">Слушать</button></div>`;
+document.getElementById('heroPlay2').addEventListener('click',()=>start(E[0].id===cur.id&&playing?null:E[0]));
+document.getElementById('sibRow').innerHTML=E.filter(e=>e.r==='Сказки').map(card).join('');
+document.getElementById('warRow').innerHTML=E.filter(e=>e.r==='Победители').concat(E.filter(e=>["Муса Джалиль","Борис Полевой","Александр Солженицын"].includes(e.a))).map(card).join('');
+const icon=()=>{document.getElementById('ppIcon').innerHTML=playing?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>';document.getElementById('pp').setAttribute('aria-label',playing?'Пауза':'Слушать');};
+const mark=()=>{for(const c of document.querySelectorAll('.cov[data-id]'))c.classList.toggle('on',playing&&+c.dataset.id===cur.id);};
+const show=()=>{document.getElementById('pCov').innerHTML=cover(cur);document.getElementById('pt').innerHTML=`${esc(cur.t)} <span>· ${esc(cur.a)}</span>`;document.getElementById('bar').style.width=pos+'%';icon();mark();};
+const tick=()=>{pos+=0.25;if(pos>=100){pos=0;playing=false;clearInterval(timer);if(queue.length){cur={id:-1};start(queue.shift());return;}}document.getElementById('bar').style.width=pos+'%';if(!playing)show();};
+const start=e=>{if(e&&e.id!==cur.id){cur=e;pos=0;playing=true;}else playing=!playing;clearInterval(timer);if(playing)timer=setInterval(tick,250);show();};
+document.addEventListener('click',ev=>{const c=ev.target.closest('.cov[data-id]');if(c&&!c.closest('.player'))start(E[+c.dataset.id]);});
+document.addEventListener('keydown',ev=>{const c=ev.target.closest&&ev.target.closest('.cov[data-id]');if(c&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();start(E[+c.dataset.id]);}});
+document.getElementById('pp').addEventListener('click',()=>start(null));
+document.getElementById('heroPlay').addEventListener('click',()=>start(E[0].id===cur.id&&playing?null:E[0]));
+document.getElementById('prog').addEventListener('click',ev=>{const r=ev.currentTarget.getBoundingClientRect();pos=(ev.clientX-r.left)/r.width*100;document.getElementById('bar').style.width=pos+'%';});
+const txt=document.getElementById('s-text'),cnt=document.getElementById('cnt');
+txt.addEventListener('input',()=>{const n=txt.value.length;cnt.textContent=`${n.toLocaleString('ru-RU')} / 3 000 знаков`;cnt.classList.toggle('over',n>3000);});
+const sub=(id,ok)=>document.getElementById(id).addEventListener('submit',ev=>{ev.preventDefault();const f=ev.currentTarget;const bad=[...f.querySelectorAll('[required]')].find(i=>!i.value.trim());const o=f.querySelector('.ok');if(bad){o.textContent='Заполните поле «'+f.querySelector(`label[for="${bad.id}"]`).textContent+'».';o.classList.add('show');bad.focus();return;}if(id==='f2'&&txt.value.length>3000){o.textContent='Текст длиннее 3 000 знаков — сократите, пожалуйста.';o.classList.add('show');return;}o.textContent=ok;o.classList.add('show');});
+sub('f1','Так будет выглядеть подтверждение. В прототипе запись никуда не отправляется.');
+sub('f2','Так будет выглядеть подтверждение. В прототипе рассказ никуда не отправляется.');
+const hq=document.getElementById('hq');hq.addEventListener('keydown',ev=>{if(ev.key==='Enter'){document.getElementById('q').value=hq.value;rub='';shown=12;render();document.getElementById('catalog').scrollIntoView();}});
+hq.addEventListener('input',()=>{document.getElementById('q').value=hq.value;shown=12;render();});
+document.getElementById('allPlay').addEventListener('click',()=>{queue=list();if(queue.length){cur={id:-1};start(queue.shift());}});
+render();show();
+}
+</script>
+</body>
+</html>
