@@ -93,7 +93,7 @@ nav a:hover{color:var(--ink)}
 .cat-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
 .cat-top .search{flex:1 1 280px;margin:0}
 .rub{display:flex;gap:8px;flex-wrap:wrap}
-.rub button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.rub button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .rub button i{width:10px;height:10px;border-radius:50%}
 .rub button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px 18px;margin-top:22px}
@@ -121,7 +121,8 @@ details[open] summary{display:none}
 label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
 .f input[type=text],.f input[type=email],.f textarea{width:100%;min-height:48px;border:1px solid #d6d6da;border-radius:8px;padding:10px 12px;background:#fff;color:var(--ink);font-size:16px}
 .f textarea{min-height:120px;resize:vertical}
-input[type=file]{font-size:14px;max-width:100%}
+input[type=file]{font-size:14px;max-width:100%;width:100%;color:var(--mut)}
+input[type=file]::file-selector-button{font:600 14px "Open Sans",sans-serif;min-height:44px;padding:0 18px;margin-right:12px;border:1px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
 .count{font-size:13px;color:var(--mut);text-align:right;margin-top:4px}
 .count.over{color:var(--red)}
 .ok{display:none;margin-top:12px;padding:12px 14px;border-radius:8px;background:var(--soft);font-size:14px}
@@ -151,7 +152,8 @@ html{scroll-padding-top:110px}
 body{padding-bottom:70px}
 .bar{gap:0;min-height:0;padding-block:10px 0}
 .bar .logo{font-size:17px}
-nav{width:100%;margin:6px 0 0;overflow-x:auto;gap:20px;scrollbar-width:none}
+nav{width:100%;margin:6px 0 0;overflow-x:auto;gap:20px;scrollbar-width:none;padding-right:32px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.fan .c1 .au,.fan .c1 .ti,.fan .c3 .au,.fan .c3 .ti{visibility:hidden}
 nav::-webkit-scrollbar{display:none}
 nav a.hide-md{display:inline}
 nav a{padding:8px 0 10px}
