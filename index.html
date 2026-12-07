@@ -310,7 +310,7 @@ const rubEl=document.getElementById('rub');
 rubEl.innerHTML=[['','Все',null]].concat(Object.keys(R).map(k=>[k,k,R[k][1]])).map(([k,n,c])=>`<button type="button" data-r="${k}" aria-pressed="${k===rub}">${c?`<i style="background:${c}"></i>`:''}${n}${k?` <span class="sub" style="font-size:12px">${RC[k]}</span>`:''}</button>`).join('');
 const list=()=>{const q=document.getElementById('q').value.trim().toLowerCase();return E.filter(e=>(!rub||(rub==='siberia'?SIB.some(s=>(e.a+e.t).includes(s)):e.r===rub))&&(!q||(e.a+' '+e.t+' '+e.r).toLowerCase().includes(q)));};
 const render=()=>{const L=list();const g=document.getElementById('grid');g.innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<p class="empty">Ничего не нашлось. Попробуйте фамилию автора или другую рубрику.</p>';
-document.getElementById('catCount').textContent=(rub==='siberia'?'Сибирская полка · ':'')+`Показано ${Math.min(shown,L.length)} из ${L.length} примеров · в архиве больше 2 700 озвучек`;
+document.getElementById('catCount').textContent=(rub==='siberia'?'Сибирская полка · ':'')+`Показано ${Math.min(shown,L.length)} из ${L.length} · в архиве больше 2 700 озвучек`;
 document.getElementById('moreBtn').style.display=L.length>shown?'':'none';
 for(const b of rubEl.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.r===rub);mark();};
 const setRub=r=>{rub=r;shown=12;render();};
